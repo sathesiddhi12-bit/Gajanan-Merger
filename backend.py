@@ -2,6 +2,7 @@ import os
 import re
 import pandas as pd
 from typing import Optional
+from pathlib import Path
 
 # ---------- SAFE EXCEL READER ----------
 def read_excel(path, header=None):
@@ -120,10 +121,15 @@ def merge_excels(input_folder: str, output_path: str):
     final_df = final_df.dropna(axis=1, how="all")
 
     # Save
-    if output_path.lower().endswith(".csv"):
+    # Save Excel safely
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    if output_path.suffix.lower() == ".csv":
         final_df.to_csv(output_path, index=False)
     else:
-        final_df.to_excel(output_path, index=False)
+        with pd.ExcelWriter(output_path, engine="openpyxl") as writer:
+            final_df.to_excel(writer, index=False)
+
 
     print(f"\n✅ Merged file created: {output_path}")
 

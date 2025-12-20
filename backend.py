@@ -133,10 +133,4 @@ def merge_excels(input_folder: str, output_path: str):
 
     print(f"\n✅ Merged file created: {output_path}")
 
-# ---------- USAGE ----------
-if __name__ == "__main__":
 
-    INPUT_FOLDER = r"C:\Users\Aryan\Desktop\Files Path"
-    OUTPUT_FILE = r"C:\Users\Aryan\Desktop\Gajanan\Merger.xlsx"
-
-    merge_excels(INPUT_FOLDER, OUTPUT_FILE)
